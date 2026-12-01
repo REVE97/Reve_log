@@ -8,7 +8,8 @@ cover: ./plugin-skills.png # 썸네일 이미지
 ---
 
 ## Codex Plugin
-> 초기 프로젝트 기획 시 Product Design -> UI/UX Pro (선택) -> Taste Skill (선택) -> Build Web Apps 순서로 세팅 추천
+> 초기 프로젝트 기획 시 Product Design -> UI/UX Pro (선택) -> Taste Skill (선택) -> 
+-> Unslop (선택) -> Build Web Apps 순서로 세팅 추천
 
 > 프로토타입 생성 -> 디자인 시스템 및 UX 검토 -> 디자인 완성도 향상 -> 실제 프로젝트 구현 순서
 
@@ -66,6 +67,45 @@ Build Web Apps 플러그인을 활용하여 현재 확정된 프로토타입을 
 
 ### Figma
 - Figma 디자인을 코드로 구현, 디자인 시스템 연동 가능
+
+### Unslop
+- AI를 통해 생성한 UI에서 **인위적이고 획일적인 디자인 요소를 찾아내어**, 
+실제 디자이너가 설계한 것처럼 **완성도 높은 UI/UX로 개선**하는 오픈소스 Agent Skill
+
+<사용법 1>
+- 공식 Codex 앱에서 설치를 지원하지 않아, 해당 프로젝트 Codex 채팅 입력창에 입력 후 사용
+- 설치 후에 `$unslop` 입력 후 사용 
+```
+$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop
+```
+
+<사용법 2>
+- 터미널에서 Github 저장소를 복제하여 설치후 사용
+```
+cd ~
+git clone https://github.com/heydamir/unslop.git
+
+mkdir -p ~/.agents/skills
+
+cp -r ~/unslop/skills/unslop ~/.agents/skills/
+
+ls -la ~/.agents/skills/unslop // 설치 여부 확인
+
+cat ~/.agents/skills/unslop/SKILL.md // 스킬 핵심 파일 확인
+```
+
+<예시 프롬프트>
+```
+$unslop
+
+현재 프로젝트의 전체 UI/UX를 분석하고 개선해줘.
+- AI가 생성한 것처럼 보이는 디자인 요소 제거
+- 컬러, 폰트, 여백, 아이콘 스타일 통일
+- 기존 서비스 기능 및 비즈니스 로직 유지
+- 반응형 레이아웃 및 접근성 고려
+- 수정 전 문제점과 디자인 개선 방향 설명
+- 승인 후 코드 수정 진행
+```
 
 ---
 
