@@ -42,7 +42,7 @@ export const experience: Experience[] = [
           'Vue 기반 실시간 차량 이벤트 데이터 조회 및 시각화 UI 구현',
           'REST API 연동 및 Pinia를 활용한 차량 이벤트 데이터 상태 관리 구현',
         ],
-        skills: ['Vue', 'Pinia', 'REST API'],
+        skills: ['Vue', 'JavaScript', 'Pinia', 'REST API'],
       },
       {
         id: 'system-management',
@@ -70,7 +70,7 @@ export const experience: Experience[] = [
           '천재교과서 · 해법에듀 상용 교육 화상 서비스 솔루션의 프론트엔드 마이그레이션 담당',
           '상용 화상회의 서비스의 개발 서버 및 TB 서버 · 운영 서버 빌드 시간 개선',
         ],
-        outcome: { value: '약 94%', label: '빌드 효율 향상' },
+        outcome: { value: '약 94%', label: '빌드 시간 단축' },
         skills: ['Vue', 'Vite', 'Webpack', 'Babel'],
       },
       {
