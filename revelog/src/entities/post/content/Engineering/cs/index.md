@@ -707,3 +707,135 @@ onMounted(fetchProducts)
 </script>
 ```
 ---
+
+## Tanstack Query
+>서버에서 가져오는 데이터의 조회, 캐싱, 동기화, 갱신 등을 관리하는 서버 상태(Server State) 관리 라이브러리
+
+### 라이브러리
+- React : @tanstack/react-query / Vue: @tanstack/vue-query
+
+### Client State / Server State
+- Client State : 프론트엔드에서 관리, 모달/로딩에서 주로 사용, Pinia/Zustand
+- Server State : 백엔드에서 관리, 사용자 목록 데이터/상품 목록 데이터, Tanstack Query
+
+### 기본 동작 원리
+![기본 동작 원리](./images/tanstack%20query.png)
+
+- 주로 사용자가 처음 페이지에 진입해서 호출받은 **API의 데이터 값을 Query Cache에 저장**하여,
+다른 페이지에 이동했다가 다시 돌아왔을때 **캐싱했던 데이터를 사용하여 즉시 UI에 랜더링** 하는 방식을 사용
+
+### 구현 방법
+
+<main.tsx>
+```tsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+import {
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
+
+import {
+  ReactQueryDevtools,
+} from '@tanstack/react-query-devtools';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60, // 데이터를 최신 상태로 판단하는 시간
+      gcTime: 1000 * 60 * 5, // 사용하지 않는 캐시 데이터를 보관하는 시간
+      retry: 1, // API 요청 실패 시 재시도 횟수
+    },
+  },
+});
+
+ReactDOM.createRoot(
+  document.getElementById('root')!
+).render(
+  <React.StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <App />
+      <ReactQueryDevtools initialIsOpen={false} />
+    </QueryClientProvider>
+  </React.StrictMode>
+);
+```
+
+<ProductApi.tsx>
+```tsx
+import axios from 'axios';
+import type { Product, CreateProduct } from '../types/product';
+
+// 상품 목록 조회
+export const getProducts = async () => {
+  const response = await axios.get<Product[]>('/api/products');
+
+  return response.data;
+};
+
+// 상품 등록
+export const createProduct = async (product: CreateProduct) => {
+  const response = await axios.post<Product>(
+    '/api/products',
+    product
+  );
+
+  return response.data;
+};
+
+// 상품 삭제
+export const deleteProduct = async (id: number) => {
+  await axios.delete(`/api/products/${id}`);
+};
+```
+
+<Get>
+
+```tsx
+import { useQuery } from '@tanstack/react-query';
+import { getProducts } from '../api/productApi';
+
+export const useProducts = () => {
+  return useQuery({
+    queryKey: ['products'],
+    queryFn: getProducts,
+  });
+};
+
+import { useProducts } from '../hooks/useProducts';
+
+export default function ProductPage() {
+  const {
+    data: products,
+    isPending,
+    isError,
+    isFetching,
+    error,
+    refetch,
+  } = useProducts();
+
+  if (isPending) return <p>상품 조회 중...</p>;
+  if (isError) return <p>{error.message}</p>;
+
+  return (
+    <div>
+      <button onClick={() => refetch()}>
+        새로고침
+      </button>
+
+      {isFetching && <p>데이터 갱신 중...</p>}
+
+      {products.map(product => (
+        <div key={product.id}>
+          <p>{product.name}</p>
+          <p>{product.price.toLocaleString()}원</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+---
