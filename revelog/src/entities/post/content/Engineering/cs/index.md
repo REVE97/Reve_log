@@ -611,11 +611,99 @@ Swap:          2.0Gi         0B       2.0Gi
 
 ---
 
-## Tanstack Query
+## 스켈레톤 UI
+>서버로부터 데이터를 불러오는 동안 **실제 콘텐츠가 표시될 위치와 형태를 미리 보여주는 로딩 UI** 패턴
 
+### 로딩 방식 차이
+![스켈레톤 UI와 기존 로딩 방식 UI 차이](./images/skeleton_diff.png)
 
----
+### 도입시 장단점
+- 주요 장점 : 로딩 시간 UX 향상, 레이아웃 이동(CLS) 최소화 가능
+- 주요 단점 : 별도의 스켈레톤 컴포넌트 구현 필요, 랜더링 부담 발생 가능   
 
-## Tanstack Router
+### 기본 동작 원리
+- 페이지 진입 - `isLoading = true` 시 **Skeleton UI 표시** - API 호출 - 실제 콘텐츠 표시
 
+### 주요 구현 방법
+- 프로젝트 내 해당 컴포넌트의 동일한 디렉터리에 스켈레톤 컴포넌트 구현 (CSS 통일화 필요)
+- React : React Loading Skeleton / Vue3 : Element Plus Skeleton 와 같은 라이브러리 사용 가능
+
+<예시 코드>
+```vue
+<template>
+  <section class="product-page">
+    <h1>상품 목록</h1>
+
+    <p v-if="isLoading" role="status">
+      상품 목록을 불러오는 중입니다.
+    </p>
+
+    <div :aria-busy="isLoading">
+
+      <!-- 1. 로딩 상태 -->
+      <div
+        v-if="isLoading"
+        class="product-grid"
+      >
+        <ProductCardSkeleton
+          v-for="index in 6"
+          :key="index"
+        />
+      </div>
+
+      <!-- 2. 오류 상태 -->
+      <div v-else-if="error">
+        <p>{{ error }}</p>
+
+        <button @click="fetchProducts">
+          다시 시도
+        </button>
+      </div>
+
+      <!-- 3. 데이터가 없는 상태 -->
+      <div v-else-if="products.length === 0">
+        등록된 상품이 없습니다.
+      </div>
+
+      <!-- 4. 정상 데이터 표시 -->
+      <div v-else class="product-grid">
+        <ProductCard
+          v-for="product in products"
+          :key="product.id"
+          :product="product"
+        />
+      </div>
+
+    </div>
+  </section>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+
+import ProductCard from '@/components/product/ProductCard.vue'
+import ProductCardSkeleton from '@/components/product/ProductCardSkeleton.vue'
+
+import { getProducts } from '@/api/productApi'
+
+const products = ref([])
+const isLoading = ref(true)
+const error = ref(null)
+
+async function fetchProducts() {
+  isLoading.value = true
+  error.value = null
+
+  try {
+    products.value = await getProducts()
+  } catch (err) {
+    error.value = '상품 정보를 불러오지 못했습니다.'
+  } finally {
+    isLoading.value = false
+  }
+}
+
+onMounted(fetchProducts)
+</script>
+```
 ---
