@@ -192,11 +192,6 @@ h4 {
   align-self: center;
 }
 
-.sidebar-logo {
-  width: 102px;
-  height: 102px;
-}
-
 .sidebar-brand span {
   font-family: Georgia, serif;
   font-size: 16px;
@@ -692,11 +687,6 @@ h1 {
 
   .sidebar-scroll {
     display: contents;
-  }
-
-  .sidebar-logo {
-    width: 42px;
-    height: 42px;
   }
 
   .sidebar-brand span {

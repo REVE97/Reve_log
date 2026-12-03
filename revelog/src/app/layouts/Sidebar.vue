@@ -5,11 +5,6 @@
       class="sidebar-brand"
       aria-label="REVE 홈"
     >
-      <img
-        :src="logo"
-        alt=""
-        class="sidebar-logo"
-      />
       <span>REVE</span>
     </RouterLink>
     <div class="sidebar-scroll">
@@ -139,7 +134,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import logo from '@/shared/assets/reve_logo.svg'
 import { sideProjects } from '@/entities/side-project'
 import { DarkModeToggle } from '@/features/toggle-theme'
 
