@@ -1,5 +1,5 @@
 ---
-title: "[TIL] CS" # 포스팅 제목
+title: "[TIL] CS FE" # 포스팅 제목
 date: 2026-05-13 # 작성 일자
 category: TIL # 카테고리 
 tags: [CS, FE] # 태그 
