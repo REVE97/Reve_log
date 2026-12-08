@@ -22,7 +22,7 @@ export const sideProjects: SideProject[] = [
       username: 'test',
       password: '1234',
     },
-    skills: ['React', 'JavaScript', 'Supabase', 'Vercel', 'PWA', 'Microsoft Clarity'],
+    skills: ['React', 'TypeScript', 'Supabase', 'FSD', 'Vercel', 'PWA', 'Microsoft Clarity'],
     screens: [
       { src: bandiaryHome, label: '활동 기록' },
       { src: bandiaryPlace, label: '장소 관리' },
