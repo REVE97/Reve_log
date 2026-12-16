@@ -42,7 +42,7 @@ export const experience: Experience[] = [
           'REST API를 연동해 차량 이벤트 데이터를 조회하고 화면에 표시',
           'Pinia를 활용한 차량 이벤트 데이터 상태 관리 구현',
         ],
-        skills: ['Vue', 'JavaScript', 'Pinia', 'REST API'],
+        skills: ['Vue 3', 'JavaScript', 'Pinia', 'REST API'],
       },
       {
         id: 'system-management',
@@ -50,7 +50,7 @@ export const experience: Experience[] = [
         title: '실시간 교육 화상회의 서비스 기능 개선 및 운영',
         summary: '천재교과서 · 해법에듀 · 날리지톡의 WebRTC · WebSocket 기반 상용 서비스 유지보수',
         details: [
-          '교육 화상회의 서비스의 기능 오류 분석과 UI/UX 개선 수행',
+          '교육 화상회의 서비스의 장애 대응과 UI/UX 개선 수행',
           '서비스 운영 상태를 정기 점검하고 일일 · 월간 운영 리포트 작성',
           'SSH로 AWS EC2의 Linux 서버에 접속해 운영 및 유지보수 수행',
           'AWS CloudWatch 지표를 활용해 시스템 상태와 장애 징후 점검'
@@ -60,7 +60,7 @@ export const experience: Experience[] = [
           { label: 'cocopen', url: 'https://cocopen.net' },
           { label: 'cocosem', url: 'https://sem.cococall.net/' },
         ],
-        skills: ['Vue', 'JavaScript', 'TypeScript', 'WebRTC', 'WebSocket', 'Linux', 'SSH', 'AWS EC2']
+        skills: ['Vue 3', 'JavaScript', 'TypeScript', 'WebRTC', 'WebSocket', 'Linux', 'SSH', 'AWS EC2']
       },
       {
         id: 'migration',
@@ -72,7 +72,7 @@ export const experience: Experience[] = [
           '개발 · TB · 운영 환경의 빌드 소요 시간 개선',
         ],
         outcome: { value: '약 94%', label: '빌드 시간 단축' },
-        skills: ['Vue', 'Vite', 'Webpack', 'Babel'],
+        skills: ['Vue 3', 'Vite', 'Webpack', 'Babel'],
       },
       {
         id: 'testing',
@@ -86,7 +86,7 @@ export const experience: Experience[] = [
           '오류 로그와 시각화 결과물을 제공해 테스트 결과 확인 지원',
           '반복적인 시스템 체크를 자동화해 수동 점검에 소요되는 시간 감소',
         ],
-        skills: ['Linux', 'Cron', 'Playwright', 'E2E', 'Slack', '자동화'],
+        skills: ['JavaScript', 'Linux', 'Cron', 'Playwright', 'E2E', 'Slack', '자동화'],
       },
       {
         id: 'service-info',
@@ -95,10 +95,10 @@ export const experience: Experience[] = [
         summary: '천재교과서 · 해법에듀 · 날리지톡의 운영 정보와 시스템 점검 항목을 관리하는 사내 웹페이지 개발',
         details: [
           '서비스별 서버 정보와 모니터링 점검 매뉴얼을 한곳에서 조회하는 화면 구현',
-          'Vue · TypeScript 기반으로 운영 정보 및 시스템 체크 항목 조회 기능 개발',
+          'React · TypeScript 기반으로 운영 정보 및 시스템 체크 항목 조회 기능 개발',
           '기능 단위로 프론트엔드 코드를 구성하는 FSD 프로젝트 구조 적용',
         ],
-        skills: ['Vue', 'TypeScript', 'JSON'],
+        skills: ['React 19', 'React Router 7', 'TypeScript', 'JSON', 'Vite'],
       }
     ],
   },
