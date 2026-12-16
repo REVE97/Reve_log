@@ -161,7 +161,7 @@ export const sideProjects: SideProject[] = [
         title: '반응형 · 인쇄 스타일',
         details: [
           'style.css에서 모바일 · 데스크톱 레이아웃과 SVG 마스크 아이콘 스타일을 통합 관리',
-          '같은 경력 · 프로젝트 데이터에 화면용 스타일과 인쇄용 CSS를 적용하고 window.print로 PDF 저장 지원',
+          '빌드 시 Playwright로 경력기술서와 포트폴리오 PDF를 생성해 PC와 모바일에서 직접 다운로드 지원',
         ],
       },
     ],

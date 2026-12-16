@@ -3,44 +3,12 @@
     class="resume-workspace sideproject-workspace"
     :class="{ 'is-preview': preview }"
   >
-    <header class="document-toolbar">
-      <div class="breadcrumb">
-        <span>REVE</span>
-        <span aria-hidden="true">/</span>
-        Side Project
-      </div>
-      <div class="toolbar-actions">
-        <DefaultTooltip
-          label="PDF 내보내기 도움말"
-          content="PDF 내보내기 → 인쇄 대상 ‘PDF로 저장’ · 머리글과 바닥글 해제 권장"
-        />
-        <button
-          class="button button-secondary"
-          :aria-pressed="preview"
-          @click="preview = !preview"
-        >
-          {{ preview ? '웹 화면으로' : '미리보기' }}
-        </button>
-        <button
-          class="button button-primary"
-          @click="printProjects"
-        >
-          <span
-            class="icon icon-download"
-            aria-hidden="true"
-          ></span>
-          PDF 내보내기
-        </button>
-      </div>
-    </header>
-    <div
-      v-if="preview"
-      class="preview-notice"
-      role="status"
-    >
-      <strong>A4 · 세로</strong>
-      <span>문서 너비 미리보기입니다. 실제 페이지 나눔은 인쇄 화면에서 확인하세요.</span>
-    </div>
+    <DocumentToolbar
+      v-model="preview"
+      title="Side Project"
+      pdf="side-project"
+      filename="곽효재_사이드프로젝트.pdf"
+    />
 
     <div class="resume-document sideproject-document">
       <SideProjectCaseStudy
@@ -60,10 +28,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { DefaultTooltip } from '@/shared/ui/tooltip'
+import { DocumentToolbar } from '@/features/export-pdf'
 import SideProjectCaseStudy from './SideProjectCaseStudy.vue'
 import { sideProjects } from '@/entities/side-project'
 
 const preview = ref(false)
-const printProjects = () => window.print()
 </script>

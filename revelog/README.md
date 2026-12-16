@@ -12,7 +12,7 @@ npm run build
 
 ## TypeScript · FSD 구조
 
-Node.js는 Vite 8이 지원하는 `20.19+` 또는 `22.12+`를 사용합니다. 검증 환경은 Node.js 24입니다.
+PDF 빌드 의존성을 포함한 검증 환경은 Node.js 24입니다. Node.js 22를 사용하는 경우 22.17 이상이 필요합니다.
 
 ```text
 src/
@@ -24,7 +24,9 @@ src/
 │   ├── create-markdown/    # 편집 화면과 문서 생성·편집 로직
 │   ├── images-to-pdf/      # 이미지 PDF 화면과 변환 로직
 │   └── sample/             # 샘플 화면, 수집 모델, examples 원본
-├── features/toggle-theme/ # 테마 전환 UI와 상태
+├── features/
+│   ├── export-pdf/          # 문서 미리보기와 PDF 다운로드
+│   └── toggle-theme/        # 테마 전환 UI와 상태
 ├── entities/
 │   ├── post/               # 게시글 타입·수집·content 원본
 │   └── side-project/       # 화면·사이드바 공유 데이터와 이미지
@@ -44,10 +46,10 @@ src/
 npm ci
 npm run type-check      # Vue 템플릿을 포함한 엄격 타입 검사
 npm run check:fsd       # 레이어 방향·슬라이스 경계·공개 API 검사
-npm run build          # 위 두 검사 후 Vite 프로덕션 빌드
+npm run build          # 위 두 검사 후 Vite 프로덕션 빌드 및 PDF 생성
 ```
 
-화면과 기능을 변경한 뒤에는 `npm run dev`로 직접 확인합니다. 글 검색·이미지·목차, Markdown 편집·입출력, 이미지 PDF 생성, 테마 전환과 모바일 레이아웃을 변경 범위에 맞춰 점검합니다. 실제 인쇄 결과는 브라우저 인쇄 화면에서 확인합니다.
+화면과 기능을 변경한 뒤에는 `npm run dev`로 직접 확인합니다. 글 검색·이미지·목차, Markdown 편집·입출력, 이미지 PDF 생성, 테마 전환과 모바일 레이아웃을 변경 범위에 맞춰 점검합니다. PDF의 레이아웃은 다운로드한 파일에서 확인합니다.
 
 ## 내용 수정
 
@@ -63,14 +65,20 @@ npm run build          # 위 두 검사 후 Vite 프로덕션 빌드
 
 ## PDF 저장
 
-1. 상단 **PDF 내보내기**를 누릅니다.
-2. 브라우저 인쇄 대상에서 **PDF로 저장**을 선택합니다.
-3. A4 세로, 배율 100%를 사용하고 브라우저 머리글과 바닥글을 해제합니다.
-4. 실제 페이지 나눔을 확인한 뒤 저장합니다.
+경력기술서와 Side Project의 **PDF 내보내기**는 PC와 모바일에서 모두 빌드할 때 생성한 PDF를 다운로드합니다. 모바일 브라우저가 PDF를 바로 열면 공유 메뉴에서 파일에 저장할 수 있습니다.
 
-내비게이션과 버튼은 인쇄에서 제외되며, 프로젝트 단위로 페이지 중간 분리를 피하도록 설정했습니다. 한 페이지보다 긴 프로젝트는 브라우저가 나누어 출력할 수 있습니다. 글꼴과 인쇄 설정에 따라 페이지 수가 달라질 수 있습니다.
+### PDF 생성과 확인
 
-**미리보기**는 A4 문서 너비를 참고하는 화면이며 실제 PDF 페이지 나눔을 재현하지 않습니다. 작은 화면에서는 읽기 편하도록 화면 너비에 맞춥니다. 경력기술서 내보내기는 브라우저 인쇄를 사용합니다. Labs의 이미지 PDF 만들기는 별도로 `pdf-lib`를 사용합니다.
+`npm run build`는 Vite 빌드 후 `scripts/generate-pdf.mjs`를 실행합니다. Playwright가 로컬 미리보기 서버에서 두 페이지를 열고 Pretendard와 이미지 로딩을 확인한 뒤 A4 세로 PDF를 생성합니다. 기존 인쇄 CSS에 `scripts/pdf.css`를 추가로 적용해 자동 생성 문서의 간격을 조정합니다.
+
+- 경력기술서 `/` → `dist/pdf/resume.pdf`
+- 사이드 프로젝트 `/sideproject` → `dist/pdf/side-project.pdf`
+
+Linux x64 빌드에서는 `@sparticuz/chromium`을 사용합니다. 다른 환경에서는 Playwright가 처음 빌드할 때 Chromium Headless Shell을 내려받아 캐시합니다. Vercel에서는 `npm run build`로 생성한 `dist`를 배포합니다.
+
+PDF 다운로드는 `npm run build` 후 `npm run preview`로 확인합니다. `npm run dev`에서도 마지막 빌드의 `dist/pdf` 파일을 사용하므로 최초 확인 시와 문서 수정 후에는 다시 빌드하세요.
+
+**미리보기**는 A4 문서 너비를 참고하는 화면이며 실제 PDF 페이지 나눔을 재현하지 않습니다. 작은 화면에서는 읽기 편하도록 화면 너비에 맞춥니다. Labs의 이미지 PDF 만들기는 별도로 `pdf-lib`를 사용합니다.
 
 ## Side Project
 
@@ -81,7 +89,7 @@ npm run build          # 위 두 검사 후 Vite 프로덕션 빌드
 - `src/app/styles/style.css`: Resume과 Side Project의 공통·반응형·인쇄 스타일 통합 관리
 - `src/entities/side-project/assets/`: Bandiary 첨부 원본 5장과 포트폴리오 PDF에서 추출한 MOA 소개 이미지
 
-새 프로젝트는 데이터 배열에 추가합니다. 고유한 `id`를 지정하면 사이드바 목차에도 표시됩니다. 이미지 목록은 `screens`, 단일 소개 이미지는 `showcase`로 지정합니다. PDF 저장 시 각 프로젝트는 새 페이지에서 시작하며, 내용이 길면 다음 페이지로 이어집니다. 실제 페이지 나눔은 브라우저 인쇄 화면에서 확인합니다.
+새 프로젝트는 데이터 배열에 추가합니다. 고유한 `id`를 지정하면 사이드바 목차에도 표시됩니다. 이미지 목록은 `screens`, 단일 소개 이미지는 `showcase`로 지정합니다. PDF 저장 시 각 프로젝트는 새 페이지에서 시작하며, 내용이 길면 다음 페이지로 이어집니다. 실제 페이지 나눔은 다운로드한 PDF에서 확인합니다.
 
 ## Engineering · Product Log
 

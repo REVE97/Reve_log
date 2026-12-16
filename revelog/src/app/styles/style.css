@@ -321,6 +321,7 @@ h4 {
 
 .button-primary:hover {
   background: var(--color-secondary-hover);
+  color: var(--color-on-accent);
 }
 
 .button .icon {

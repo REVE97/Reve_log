@@ -1,0 +1,66 @@
+/* 빌드에서 생성하는 PDF 전용. Pretendard의 고정폭 숫자는 복사 시 깨질 수 있다. */
+.company-period,
+.project-period,
+.qualification-period,
+.case-section-title span {
+  font-variant-numeric: normal;
+}
+
+.case-title {
+  margin: 1mm 0;
+  font-size: 24pt;
+}
+
+.case-header {
+  padding-bottom: 2mm;
+}
+
+.case-period,
+.case-meta,
+.case-gallery,
+.case-showcase,
+.case-overview-highlight,
+.case-features,
+.case-implementation {
+  margin-top: 2mm;
+}
+
+.case-screen img {
+  width: auto;
+  max-height: 54mm;
+  margin: auto;
+}
+
+.case-screen figcaption,
+.case-showcase figcaption,
+.case-feature p {
+  margin-top: 1mm;
+}
+
+.case-section {
+  padding: 2.5mm 0;
+}
+
+.case-overview,
+.case-feature p,
+.case-implementation-row ul {
+  line-height: 1.55;
+}
+
+.case-overview-highlight {
+  padding-block: 1.5mm;
+}
+
+.case-demo {
+  grid-template-columns: 20mm 1fr;
+  margin: 2mm 0;
+  padding: 2mm;
+}
+
+.case-features {
+  row-gap: 2mm;
+}
+
+.case-implementation-row {
+  padding: 1.5mm 0;
+}

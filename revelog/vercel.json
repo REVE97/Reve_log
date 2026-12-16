@@ -1,4 +1,13 @@
 {
+  "buildCommand": "npm run build",
+  "headers": [
+    {
+      "source": "/pdf/:document.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "attachment" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
