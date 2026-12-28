@@ -96,3 +96,14 @@ sudo systemctl restart nginx // 서버 재시작
 - CD(Continuous Deployment) : 검증을 통과한 코드를 운영 환경까지 자동 배포
 
 --- 
+
+## AWS
+>아마존에서 서버, 저장소, 데이터베이스, 네트워크 등의 인프라를 인터넷을 통해 제공하는 클라우드 컴퓨팅 서비스
+
+## 주요 서비스 및 용어
+- EC2 : 가상 서버 제공 (Instance : 실제 생성한 가상 서버)
+- S3 : 파일 저장소 
+- CloudWatch : 시스템 모니터링
+
+
+---
