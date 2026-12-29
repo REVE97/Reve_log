@@ -10,7 +10,7 @@
         class="journal-back-link"
         :to="`/${collection}`"
       >
-        <span class="icon icon-chevron-left" aria-hidden="true"></span>
+        <AppIcon name="chevron-left" />
         목록으로
       </RouterLink>
     </header>
@@ -54,8 +54,7 @@
         >
           <details open>
             <summary>
-              ON THIS PAGE
-              <span>목차</span>
+              이 글의 목차
             </summary>
             <nav aria-label="글 목차">
               <a
@@ -72,17 +71,17 @@
       </div>
       <footer class="document-footer">
         <RouterLink class="journal-footer-back-link" :to="`/${collection}`">
-          <span class="icon icon-chevron-left" aria-hidden="true"></span>
+          <AppIcon name="chevron-left" />
           {{ config.title }} 목록
         </RouterLink>
-        <span>REVE / NOTES</span>
+        <span>REVE / Notes</span>
       </footer>
     </div>
     <div
       v-else
       class="journal-empty"
     >
-      <p class="journal-eyebrow">404 / NOTE NOT FOUND</p>
+      <p class="journal-eyebrow">404</p>
       <h1>기록을 찾을 수 없습니다.</h1>
       <p>주소가 바뀌었거나 등록되지 않은 글입니다.</p>
       <RouterLink
@@ -96,6 +95,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { collections, posts, postAssets } from '@/entities/post'

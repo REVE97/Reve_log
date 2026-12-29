@@ -23,7 +23,7 @@
         :href="pdfUrl"
         :download="filename"
       >
-        <span class="icon icon-download" aria-hidden="true"></span>
+        <AppIcon name="download" :size="16" />
         PDF 다운로드
       </a>
     </div>
@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import { DefaultTooltip } from '@/shared/ui/tooltip'
 import PdfPreview from './PdfPreview.vue'
 

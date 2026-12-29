@@ -19,7 +19,7 @@
         class="profile-section"
         aria-labelledby="profile-heading"
       >
-        <p class="section-label">PROFILE_</p>
+        <p class="section-label"><span aria-hidden="true">01</span> Profile</p>
         <div class="profile-layout">
           <div>
             <h1 id="profile-heading">{{ profile.name }}</h1>
@@ -28,10 +28,7 @@
           </div>
           <address class="profile-contact">
             <a :href="`mailto:${profile.email}`">
-              <span
-                class="icon icon-email"
-                aria-hidden="true"
-              ></span>
+              <AppIcon name="email" :size="16" />
               {{ profile.email }}
             </a>
             <a
@@ -40,14 +37,11 @@
               rel="noopener noreferrer"
             >
               <img
-                  src="@/shared/assets/github_clear.svg"
+                src="@/shared/assets/github_clear.svg"
                 alt=""
               />
               github.com/REVE97
-              <span
-                class="icon external-arrow"
-                aria-hidden="true"
-              ></span>
+              <AppIcon name="external-arrow" class="external-arrow" :size="14" />
             </a>
           </address>
         </div>
@@ -63,7 +57,7 @@
             id="skills-heading"
             class="section-label"
           >
-            SKILLS_
+            <span aria-hidden="true">02</span> Skills
           </h2>
         </div>
         <div
@@ -90,14 +84,8 @@
             id="experience-heading"
             class="section-label"
           >
-            EXPERIENCE_
+            <span aria-hidden="true">03</span> Experience
           </h2>
-          <span
-            class="section-count"
-            aria-label="회사 수"
-          >
-            {{ String(experience.length).padStart(2, '0') }}
-          </span>
         </div>
         <section
           v-for="company in experience"
@@ -113,10 +101,7 @@
                 rel="noopener noreferrer"
               >
                 {{ company.name }}
-                <span
-                  class="icon external-arrow"
-                  aria-hidden="true"
-                ></span>
+                <AppIcon name="external-arrow" class="external-arrow" :size="14" />
               </a>
             </h3>
             <p>{{ company.team }}</p>
@@ -139,10 +124,7 @@
                     rel="noopener noreferrer"
                   >
                     {{ project.title }}
-                    <span
-                      class="icon external-arrow"
-                      aria-hidden="true"
-                    ></span>
+                    <AppIcon name="external-arrow" class="external-arrow" :size="14" />
                   </a>
                   <template v-else>{{ project.title }}</template>
                 </h4>
@@ -167,10 +149,7 @@
                     rel="noopener noreferrer"
                   >
                     {{ link.label }}
-                    <span
-                      class="icon external-arrow"
-                      aria-hidden="true"
-                    ></span>
+                    <AppIcon name="external-arrow" class="external-arrow" :size="14" />
                   </a>
                 </div>
                 <div
@@ -208,9 +187,8 @@
               id="education-heading"
               class="section-label"
             >
-              EDUCATION_
+              <span aria-hidden="true">04</span> Education
             </h2>
-            <span class="qualification-caption">최종 학력</span>
           </div>
           <article
             v-for="item in education"
@@ -235,9 +213,8 @@
               id="certifications-heading"
               class="section-label"
             >
-              CERTIFICATIONS_
+              <span aria-hidden="true">05</span> Certifications
             </h2>
-            <span class="qualification-caption">자격증</span>
           </div>
           <article
             v-for="item in certifications"
@@ -255,7 +232,7 @@
       </div>
 
       <footer class="document-footer">
-        <span>REVE / CAREER</span>
+        <span>REVE / Career</span>
         <span>{{ profile.name }} · 경력기술서</span>
       </footer>
     </article>
@@ -263,6 +240,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import { ref } from 'vue'
 import { DocumentToolbar } from '@/features/export-pdf'
 import { certifications, education, experience, profile } from '../model/resume'

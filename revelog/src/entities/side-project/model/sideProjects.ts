@@ -14,7 +14,7 @@ export const sideProjects: SideProject[] = [
     id: 'bandiary',
     name: 'Bandiary',
     subtitle: '밴드 활동을 기록하고 관리하는 올인원 모바일 다이어리',
-    period: '2026.06 — Update',
+    period: '2026.06 - 업데이트중',
     github: 'https://github.com/REVE97/Band_diary',
     demo: {
       url: 'https://band-diary.vercel.app',
@@ -95,7 +95,7 @@ export const sideProjects: SideProject[] = [
     id: 'revelog',
     name: 'reve.log',
     subtitle: '경력과 프로젝트, 배움의 과정을 연결하는 개인 포트폴리오 · 개발 기록 웹사이트',
-    period: '2026.06 — Update',
+    period: '2026.06 - 업데이트중',
     github: 'https://github.com/REVE97/Reve_log',
     skills: ['Vue 3', 'TypeScript', 'Vue Router', 'Vite', 'FSD'],
     overview: [
@@ -170,7 +170,7 @@ export const sideProjects: SideProject[] = [
     id: 'moa',
     name: 'MOA',
     subtitle: '예약부터 정산, 기록까지 연결하는 전자지갑 기반 올인원 여행 서비스',
-    period: '2025.07 — 2025.08',
+    period: '2025.07 – 2025.08',
     github: 'https://github.com/KB-PJT-15-4',
     skills: ['Vue', 'TypeScript', 'Tailwind CSS', 'Figma', 'Firebase'],
     showcase: { src: moaShowcase, label: 'MOA · 예약, 전자지갑, 여행 기록 화면' },

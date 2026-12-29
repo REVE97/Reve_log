@@ -1,3 +1,5 @@
+import type { IconName } from '@/shared/ui/icon'
+
 export interface SideProject {
   id: string
   name: string
@@ -10,6 +12,6 @@ export interface SideProject {
   demo?: { url: string; qrCode: string; username: string; password: string }
   screens?: { src: string; label: string }[]
   showcase?: { src: string; label: string }
-  features: { icon: string; title: string; description: string }[]
-  implementation: { icon: string; title: string; details: string[] }[]
+  features: { icon: IconName; title: string; description: string }[]
+  implementation: { icon: IconName; title: string; details: string[] }[]
 }

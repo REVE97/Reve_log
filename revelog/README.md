@@ -211,7 +211,7 @@ npm run build
 
 - `src/pages/create-markdown/ui/CreateMarkdownPage.vue`: 입력 폼·미리보기·파일 다운로드
 - `src/pages/create-markdown/lib/createMarkdown.ts`: 기존 게시 형식과 호환되는 Markdown 생성
-- `src/shared/assets/icon-labs.svg`: Labs 메뉴 아이콘
+- 공통 아이콘은 `src/shared/ui/icon/icons.ts`에 `@lucide/vue` 컴포넌트를 등록하고 `<AppIcon name="labs" />` 형태로 사용합니다.
 
 ### 기존 Markdown 불러오기
 

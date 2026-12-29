@@ -1,13 +1,31 @@
 <template>
-  <aside class="sidebar">
+  <aside class="sidebar" @keydown.esc="dismissMenu">
     <RouterLink
       to="/"
       class="sidebar-brand"
       aria-label="REVE 홈"
+      @click="menuOpen = false"
     >
       <span>REVE</span>
     </RouterLink>
-    <div class="sidebar-scroll">
+    <DarkModeToggle />
+    <button
+      ref="menuButton"
+      type="button"
+      class="menu-toggle"
+      aria-controls="sidebar-links"
+      :aria-expanded="menuOpen"
+      :aria-label="menuOpen ? '메뉴 닫기' : '메뉴 열기'"
+      @click="menuOpen = !menuOpen"
+    >
+      <AppIcon :name="menuOpen ? 'close' : 'menu'" :size="20" />
+    </button>
+    <div
+      id="sidebar-links"
+      class="sidebar-scroll"
+      :class="{ 'is-open': menuOpen }"
+      @click="handleLinkClick"
+    >
       <nav
         class="sidebar-nav"
         aria-label="주 메뉴"
@@ -16,20 +34,14 @@
           to="/"
           class="nav-item"
         >
-          <span
-            class="icon icon-resume"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="resume" />
           Resume
         </RouterLink>
         <RouterLink
           to="/sideproject"
           class="nav-item"
         >
-          <span
-            class="icon icon-sideproject"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="sideproject" />
           Side Project
         </RouterLink>
         <RouterLink
@@ -37,10 +49,7 @@
           class="nav-item"
           :class="{ 'router-link-active': $route.meta.collection === 'engineering' }"
         >
-          <span
-            class="icon icon-engineering"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="engineering" />
           Engineering
         </RouterLink>
         <RouterLink
@@ -48,10 +57,7 @@
           class="nav-item"
           :class="{ 'router-link-active': $route.meta.collection === 'product-log' }"
         >
-          <span
-            class="icon icon-product-log"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="product-log" />
           Product Log
         </RouterLink>
         <div class="labs-nav-group">
@@ -63,25 +69,22 @@
             aria-controls="labs-subnav"
             @click="labsOpen = !labsOpen"
           >
-            <span
-              class="icon icon-labs"
-              aria-hidden="true"
-            ></span>
+            <AppIcon name="labs" />
             Labs
-            <span
+            <AppIcon
               class="labs-chevron"
-              :class="{ 'is-open': labsOpen }"
-              aria-hidden="true"
-            ></span>
+              :name="labsOpen ? 'chevron-up' : 'chevron-down'"
+              :size="16"
+            />
           </button>
           <div
             v-show="labsOpen"
             id="labs-subnav"
             class="labs-subnav"
           >
-            <RouterLink to="/labs/createmarkdown" @click="closeLabsOnCompact">Markdown 만들기</RouterLink>
-            <RouterLink to="/labs/imagestopdf" @click="closeLabsOnCompact">이미지 PDF 만들기</RouterLink>
-            <RouterLink to="/labs/sample" @click="closeLabsOnCompact">UI 샘플</RouterLink>
+            <RouterLink to="/labs/createmarkdown">Markdown 만들기</RouterLink>
+            <RouterLink to="/labs/imagestopdf">이미지 PDF 만들기</RouterLink>
+            <RouterLink to="/labs/sample">UI 샘플</RouterLink>
           </div>
         </div>
       </nav>
@@ -126,12 +129,12 @@
         </RouterLink>
       </nav>
     </div>
-    <DarkModeToggle />
-    <p class="sidebar-caption">Update / 2026.10.29</p>
+    <p class="sidebar-caption">Updated 2026.12.29</p>
   </aside>
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { sideProjects } from '@/entities/side-project'
@@ -141,22 +144,26 @@ const route = useRoute()
 const isLabs = computed(() => route.path.startsWith('/labs/'))
 
 const compactSidebar = window.matchMedia('(max-width: 760px)')
-const labsOpen = ref(isLabs.value && !compactSidebar.matches)
+const menuButton = ref<HTMLButtonElement | null>(null)
+const menuOpen = ref(false)
+const labsOpen = ref(isLabs.value)
 
-function closeLabsOnCompact() {
-  if (compactSidebar.matches) labsOpen.value = false
+function dismissMenu() {
+  if (!menuOpen.value) return
+  menuOpen.value = false
+  menuButton.value?.focus()
 }
 
-function syncLabsMenu() {
-  if (compactSidebar.matches) labsOpen.value = false
-  else if (isLabs.value) labsOpen.value = true
+function handleLinkClick(event: MouseEvent) {
+  if (event.target instanceof Element && event.target.closest('a')) dismissMenu()
 }
 
-onMounted(() => compactSidebar.addEventListener('change', syncLabsMenu))
-onBeforeUnmount(() => compactSidebar.removeEventListener('change', syncLabsMenu))
+function syncMenu() {
+  menuOpen.value = false
+  labsOpen.value = isLabs.value
+}
 
-watch(
-  () => route.fullPath,
-  syncLabsMenu,
-)
+onMounted(() => compactSidebar.addEventListener('change', syncMenu))
+onBeforeUnmount(() => compactSidebar.removeEventListener('change', syncMenu))
+watch(() => route.fullPath, syncMenu)
 </script>

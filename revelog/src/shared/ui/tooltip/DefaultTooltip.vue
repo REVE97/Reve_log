@@ -11,16 +11,7 @@
     @blur="scheduleHide"
     @click="showTooltip"
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 320 512"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M80 160c0-35.3 28.7-64 64-64h32c35.3 0 64 28.7 64 64v3.6c0 21.8-11.1 42.1-29.4 53.8l-42.2 27.1c-25.2 16.2-40.4 44.1-40.4 74V320c0 17.7 14.3 32 32 32s32-14.3 32-32v-1.4c0-8.2 4.2-15.8 11-20.2l42.2-27.1c36.6-23.6 58.8-64.1 58.8-107.7V160c0-70.7-57.3-128-128-128H144C73.3 32 16 89.3 16 160c0 17.7 14.3 32 32 32s32-14.3 32-32zm80 320a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"
-      ></path>
-    </svg>
+    <AppIcon name="help" :size="20" />
   </button>
 
   <!-- 툴팁 내용 -->
@@ -42,6 +33,7 @@
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { AppIcon } from '@/shared/ui/icon'
 
 defineProps({
   content: {
@@ -152,34 +144,16 @@ onBeforeUnmount(() => {
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--color-border-accent);
-  border-radius: 50%;
-  background: linear-gradient(
-    147deg,
-    var(--color-action-bg, var(--color-secondary)),
-    var(--color-action-hover, var(--color-secondary-hover))
-  );
-  color: var(--color-on-accent);
-  box-shadow: 0 3px 8px var(--color-shadow-overlay);
-  font: inherit;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-muted);
 }
 
-.default-tooltip svg {
-  width: 10px;
-  height: 16px;
-  fill: currentColor;
-}
-
+.default-tooltip:hover,
 .default-tooltip:focus-visible {
-  outline: 2px solid var(--color-secondary);
-  outline-offset: 3px;
-}
-
-.default-tooltip:hover svg {
-  animation: tooltip-jello 400ms ease;
+  background: var(--color-surface-inset);
+  color: var(--color-secondary);
 }
 
 .default-tooltip-content {
@@ -209,34 +183,6 @@ onBeforeUnmount(() => {
   background: inherit;
   content: '';
   transform: translateX(-50%) rotate(45deg);
-}
-
-@keyframes tooltip-jello {
-  0%, 100% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(0.8, 1.2);
-  }
-  70% {
-    transform: scale(1.1, 0.9);
-  }
-}
-
-@media (max-width: 760px) {
-  :global(.document-toolbar:has(.default-tooltip)) {
-    flex-wrap: wrap;
-  }
-
-  :global(.toolbar-actions:has(.default-tooltip)) {
-    margin-left: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .default-tooltip:hover svg {
-    animation: none;
-  }
 }
 
 @media print {

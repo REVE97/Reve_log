@@ -13,7 +13,7 @@
     <div class="sample-content">
       <header class="sample-heading">
         <div>
-          <p class="section-label">LABS</p>
+          <p class="section-label">Labs</p>
           <h1>UI 샘플</h1>
           <p>프론트엔드 개발 중 자주 사용하게 되는 UI 컴포넌트 샘플</p>
         </div>
@@ -25,14 +25,11 @@
           aria-label="컴포넌트 탐색"
         >
           <label class="sample-search">
-            <span
-              class="icon icon-search"
-              aria-hidden="true"
-            ></span>
+            <AppIcon name="search" />
             <input
               v-model="query"
               aria-label="컴포넌트 검색"
-              placeholder="컴포넌트 검색..."
+              placeholder="컴포넌트 검색"
             />
           </label>
 
@@ -66,7 +63,7 @@
             >
               <div class="card-demo">
                 <div class="card-demo-toolbar">
-                  <span>PREVIEW</span>
+                  <span>Preview</span>
                   <button
                     type="button"
                     class="sample-reset"
@@ -74,10 +71,7 @@
                     title="샘플 초기화"
                     @click="resetSample(sample.id)"
                   >
-                    <span
-                      class="icon icon-rotate"
-                      aria-hidden="true"
-                    ></span>
+                    <AppIcon name="rotate" />
                   </button>
                 </div>
                 <div class="card-demo-content">
@@ -96,10 +90,7 @@
                   <strong>{{ sample.name }}</strong>
                   <small>{{ sample.tag }}</small>
                 </span>
-                <span
-                  class="icon icon-editor-code code-symbol"
-                  aria-hidden="true"
-                ></span>
+                <AppIcon name="editor-code" class="code-symbol" />
                 <span class="sr-only">코드 보기</span>
               </button>
             </article>
@@ -204,6 +195,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import { computed, nextTick, ref, watch } from 'vue'
 import { samples } from '../model/samples'
 import hljs from 'highlight.js/lib/core'

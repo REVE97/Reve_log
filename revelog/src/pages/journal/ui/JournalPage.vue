@@ -6,11 +6,10 @@
         <span aria-hidden="true">/</span>
         {{ config.title }}
       </div>
-      <span class="journal-toolbar-note">NOTES & PROGRESS</span>
+      <span class="journal-toolbar-note">{{ config.label }}</span>
     </header>
     <div class="journal-content">
       <header class="journal-heading">
-        <p class="journal-eyebrow">{{ config.label }}</p>
         <div class="journal-title-row">
           <h1>{{ config.title }}</h1>
         </div>
@@ -19,10 +18,7 @@
 
       <div class="journal-controls">
         <label class="journal-search">
-          <span
-            class="icon icon-search"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="search" />
           <input
             v-model="query"
             type="search"
@@ -105,7 +101,7 @@
                   v-if="collection === 'engineering' && post.date"
                   :datetime="post.date"
                 >
-                  {{ post.date.replaceAll('-', '.') }} - update
+                  {{ post.date.replaceAll('-', '.') }} 업데이트
                 </time>
               </div>
               <h2>{{ post.title }}</h2>
@@ -141,7 +137,7 @@
         <p>다른 검색어나 분류로 찾아보세요.</p>
       </div>
       <footer class="document-footer">
-        <span>REVE / {{ config.title.toUpperCase() }}</span>
+        <span>REVE / {{ config.title }}</span>
         <span>배움과 경험의 기록</span>
       </footer>
     </div>
@@ -149,6 +145,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { collections, posts } from '@/entities/post'

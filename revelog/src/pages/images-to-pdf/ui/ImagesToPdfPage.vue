@@ -6,13 +6,13 @@
         <span aria-hidden="true">/</span> 이미지 PDF 만들기
       </div>
       <button class="button button-secondary" :disabled="busy || !images.length" @click="reset">
-        <span class="icon icon-rotate" aria-hidden="true"></span> 초기화
+        <AppIcon name="rotate" /> 초기화
       </button>
     </header>
 
     <div class="journal-content image-pdf-content">
       <header class="markdown-heading">
-        <p class="journal-eyebrow">LABS</p>
+        <p class="journal-eyebrow">Labs</p>
         <h1>이미지 PDF 만들기</h1>
         <p class="journal-description">여러 장의 이미지를 하나의 PDF로 정리하세요.</p>
       </header>
@@ -36,7 +36,7 @@
             @dragenter.prevent="dragDepth++" @dragover.prevent @dragleave.prevent="dragDepth = Math.max(0, dragDepth - 1)" @drop.prevent="dropFiles">
             <p class="image-pdf-drop-hint">이미지를 놓거나 선택하세요</p>
             <button class="button button-secondary" :disabled="busy" @click="fileInput?.click()">
-              <span class="icon icon-plus" aria-hidden="true"></span>이미지 추가
+              <AppIcon name="plus" />이미지 추가
             </button>
             <small>JPG · PNG · WebP <span> / 최대 30장 · 파일당 20 MB · 총 150 MB</span></small>
             <input ref="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden @change="selectFiles" />
@@ -47,32 +47,32 @@
             ghost-class="image-pdf-ghost" @change="invalidateResult">
             <template #item="{ element: item, index }">
               <li class="image-pdf-row" :class="{ 'is-selected': item.id === selectedId }">
-                <span class="image-pdf-grip" title="드래그하여 순서 변경" aria-hidden="true"><span class="icon icon-grip"></span></span>
+                <span class="image-pdf-grip" title="드래그하여 순서 변경" aria-hidden="true"><AppIcon name="grip" /></span>
                 <span class="image-pdf-number">{{ String(index + 1).padStart(2, '0') }}</span>
                 <button class="image-pdf-thumb" :disabled="busy" :aria-label="`${item.name} 미리보기`" :aria-pressed="item.id === selectedId" @click="selectedId = item.id">
                   <img :src="item.url" alt="" :style="thumbnailStyle(item)" />
                 </button>
                 <div class="image-pdf-file"><strong :title="item.name">{{ item.name }}</strong><small>{{ formatBytes(item.file.size) }}<span v-if="item.rotation"> · {{ item.rotation }}°</span></small></div>
                 <div class="image-pdf-row-actions">
-                  <button class="image-pdf-icon-button" :disabled="busy || index === 0" :aria-label="`${item.name} 위로 이동`" title="위로 이동" @click="move(index, -1)"><span class="icon icon-arrow-up" aria-hidden="true"></span></button>
-                  <button class="image-pdf-icon-button" :disabled="busy || index === images.length - 1" :aria-label="`${item.name} 아래로 이동`" title="아래로 이동" @click="move(index, 1)"><span class="icon icon-arrow-down" aria-hidden="true"></span></button>
-                  <button class="image-pdf-icon-button" :disabled="busy" :aria-label="`${item.name} 시계 방향으로 회전`" title="90° 회전" @click="rotate(item)"><span class="icon icon-rotate" aria-hidden="true"></span></button>
-                  <button class="image-pdf-icon-button" :disabled="busy" :aria-label="`${item.name} 삭제`" title="삭제" @click="remove(item)"><span class="icon icon-delete" aria-hidden="true"></span></button>
+                  <button class="image-pdf-icon-button" :disabled="busy || index === 0" :aria-label="`${item.name} 위로 이동`" title="위로 이동" @click="move(index, -1)"><AppIcon name="arrow-up" /></button>
+                  <button class="image-pdf-icon-button" :disabled="busy || index === images.length - 1" :aria-label="`${item.name} 아래로 이동`" title="아래로 이동" @click="move(index, 1)"><AppIcon name="arrow-down" /></button>
+                  <button class="image-pdf-icon-button" :disabled="busy" :aria-label="`${item.name} 시계 방향으로 회전`" title="90° 회전" @click="rotate(item)"><AppIcon name="rotate" /></button>
+                  <button class="image-pdf-icon-button" :disabled="busy" :aria-label="`${item.name} 삭제`" title="삭제" @click="remove(item)"><AppIcon name="delete" /></button>
                 </div>
               </li>
             </template>
           </Draggable>
           <div v-if="!images.length" class="image-pdf-empty">
-            <span class="icon icon-pdf" aria-hidden="true"></span>
+            <AppIcon name="pdf" :size="32" />
             <p>PDF로 모을 이미지를 추가해 주세요.</p><small>사진을 선택하고 원하는 순서로 정리할 수 있어요.</small>
           </div>
-          <p class="image-pdf-note"><span class="icon icon-info" aria-hidden="true"></span>순서대로 한 장씩 PDF 페이지가 됩니다.</p>
+          <p class="image-pdf-note"><AppIcon name="info" :size="16" />순서대로 한 장씩 PDF 페이지가 됩니다.</p>
         </section>
 
         <aside class="image-pdf-settings" aria-label="PDF 설정 및 미리보기">
           <button class="image-pdf-settings-toggle" :aria-expanded="settingsOpen" aria-controls="pdf-settings-fields" @click="settingsOpen = !settingsOpen">
-            <span><span class="icon icon-settings" aria-hidden="true"></span>PDF 설정</span>
-            <small>{{ settingsSummary }}</small><span class="icon icon-chevron-right" :class="{ 'is-open': settingsOpen }" aria-hidden="true"></span>
+            <span><AppIcon name="settings" />PDF 설정</span>
+            <small>{{ settingsSummary }}</small><AppIcon :name="settingsOpen ? 'chevron-down' : 'chevron-right'" />
           </button>
           <h2 class="image-pdf-settings-heading"><span>02</span>PDF 설정</h2>
           <fieldset id="pdf-settings-fields" class="image-pdf-fields" :class="{ 'is-open': settingsOpen }" :disabled="busy">
@@ -84,26 +84,26 @@
             <label class="markdown-field"><span>화질</span><select v-model="settings.quality"><option value="standard">표준</option><option value="high">고화질</option><option value="small">용량 줄이기</option></select></label>
           </fieldset>
 
-          <button class="button button-secondary image-pdf-preview-toggle" :aria-expanded="previewOpen" aria-controls="pdf-layout-preview" @click="previewOpen = !previewOpen"><span class="icon icon-eye" aria-hidden="true"></span>{{ previewOpen ? '미리보기 접기' : '미리보기' }}</button>
+          <button class="button button-secondary image-pdf-preview-toggle" :aria-expanded="previewOpen" aria-controls="pdf-layout-preview" @click="previewOpen = !previewOpen"><AppIcon name="eye" />{{ previewOpen ? '미리보기 접기' : '미리보기' }}</button>
           <div id="pdf-layout-preview" class="image-pdf-preview" :class="{ 'is-open': previewOpen }">
             <p>미리보기</p>
             <div class="image-pdf-paper" :style="paperStyle">
               <img v-if="selectedImage" :src="selectedImage.url" :alt="`${selectedImage.name} 페이지 배치 미리보기`" :style="previewImageStyle" />
-              <span v-else class="icon icon-pdf" aria-hidden="true"></span>
+              <AppIcon v-else name="pdf" :size="32" />
             </div>
             <div class="image-pdf-pagination">
-              <button class="image-pdf-icon-button" :disabled="selectedIndex <= 0" aria-label="이전 페이지" @click="selectPage(-1)"><span class="icon icon-chevron-right image-pdf-previous" aria-hidden="true"></span></button>
+              <button class="image-pdf-icon-button" :disabled="selectedIndex <= 0" aria-label="이전 페이지" @click="selectPage(-1)"><AppIcon name="chevron-left" /></button>
               <span>{{ images.length ? selectedIndex + 1 : 0 }} / {{ images.length }} 페이지</span>
-              <button class="image-pdf-icon-button" :disabled="selectedIndex >= images.length - 1" aria-label="다음 페이지" @click="selectPage(1)"><span class="icon icon-chevron-right" aria-hidden="true"></span></button>
+              <button class="image-pdf-icon-button" :disabled="selectedIndex >= images.length - 1" aria-label="다음 페이지" @click="selectPage(1)"><AppIcon name="chevron-right" /></button>
             </div>
           </div>
           <div class="image-pdf-export">
             <span>총 <strong>{{ images.length }}</strong>페이지</span>
-            <button class="button button-primary" :disabled="busy || !images.length" @click="generatePdf"><span class="icon icon-pdf" aria-hidden="true"></span>{{ generating ? 'PDF 만드는 중…' : 'PDF 만들기' }}</button>
+            <button class="button button-primary" :disabled="busy || !images.length" @click="generatePdf"><AppIcon name="pdf" />{{ generating ? 'PDF 만드는 중…' : 'PDF 만들기' }}</button>
           </div>
           <div v-if="resultUrl" class="image-pdf-result" role="status">
             <p>PDF가 준비되었습니다. <span>{{ formatBytes(resultSize) }}</span></p>
-            <a class="button button-secondary" :href="resultUrl" :download="resultName"><span class="icon icon-download" aria-hidden="true"></span>PDF 다운로드</a>
+            <a class="button button-secondary" :href="resultUrl" :download="resultName"><AppIcon name="download" :size="16" />PDF 다운로드</a>
           </div>
         </aside>
       </div>
@@ -112,6 +112,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import Draggable from 'vuedraggable'
 import imageCompression from 'browser-image-compression'

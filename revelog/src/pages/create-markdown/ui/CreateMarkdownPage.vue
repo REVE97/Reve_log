@@ -38,10 +38,7 @@
           class="button button-primary"
           @click="downloadMarkdown"
         >
-          <span
-            class="icon icon-download"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="download" :size="16" />
           MD 다운로드
         </button>
       </div>
@@ -49,7 +46,7 @@
 
     <div class="journal-content">
       <header class="markdown-heading">
-        <p class="journal-eyebrow">LABS</p>
+        <p class="journal-eyebrow">Labs</p>
         <h1>Markdown 만들기</h1>
         <p class="journal-description">글 정보와 본문을 하나의 Markdown 파일로 정리합니다.</p>
       </header>
@@ -83,11 +80,7 @@
             <button type="button" class="markdown-metadata-toggle" :aria-expanded="metadataOpen" aria-controls="markdown-metadata" @click="metadataOpen = !metadataOpen">
               <span id="metadata-heading"><b>01</b> 글 정보</span>
               <span class="markdown-metadata-summary"><strong>{{ form.title || '글 정보를 입력해 주세요' }}</strong><small>{{ collection }} · {{ form.category }} · {{ form.date }}</small></span>
-              <span class="markdown-metadata-action">{{ metadataOpen ? '접기' : '수정' }} <span
-                class="icon"
-                :class="metadataOpen ? 'icon-chevron-up' : 'icon-chevron-down'"
-                aria-hidden="true"
-              ></span></span>
+              <span class="markdown-metadata-action">{{ metadataOpen ? '접기' : '수정' }} <AppIcon :name="metadataOpen ? 'chevron-up' : 'chevron-down'" :size="16" /></span>
             </button>
             <div v-show="metadataOpen" id="markdown-metadata" class="markdown-fields markdown-metadata-fields">
               <label class="markdown-field is-full">
@@ -163,38 +156,33 @@
                 <span>02</span>
                 본문
               </h2>
-              <span>MARKDOWN</span>
+              <span>Markdown</span>
             </div>
             <label for="markdown-body-editor" class="markdown-body-label">내용 *</label>
             <div class="markdown-editor-shell">
               <div class="markdown-format-toolbar" role="group" aria-label="본문 서식" @pointerdown.prevent @keydown.esc="closeColorPalette">
                 <button v-for="tool in formattingTools" :key="tool.action" type="button" :title="tool.title" :aria-label="tool.title" :class="['markdown-format-button', `format-${tool.action}`]" @click="applyFormat(tool.action)">
-                  <span
-                    v-if="tool.icon"
-                    class="icon"
-                    :class="tool.icon"
-                    aria-hidden="true"
-                  ></span>
+                  <AppIcon v-if="tool.icon" :name="tool.icon" />
                   <template v-else>{{ tool.label }}</template>
                 </button>
                 <div ref="colorControl" class="markdown-color-control">
                   <button ref="colorButton" type="button" class="markdown-format-button markdown-color-button" aria-label="글자색" :aria-expanded="colorOpen" aria-controls="markdown-color-palette" @click="colorOpen = !colorOpen"><span class="markdown-color-indicator" :style="{ borderColor: currentColor }" aria-hidden="true">
-                    <span class="icon icon-editor-color"></span>
+                    <AppIcon name="editor-color" />
                   </span>
-                  <span class="icon icon-chevron-down" aria-hidden="true"></span></button>
+                  <AppIcon name="chevron-down" :size="14" /></button>
                   <div v-if="colorOpen" id="markdown-color-palette" class="markdown-color-palette" role="group" aria-label="글자색 선택">
                     <strong>글자색</strong>
                     <div class="markdown-color-swatches">
                       <button v-for="color in textColors" :key="color.value" type="button" :style="{ '--swatch-color': color.value }" :aria-label="color.name" :aria-pressed="currentColor === color.value" :title="color.name" @click="applyColor(color.value)"><span aria-hidden="true">
-                        <span v-if="currentColor === color.value" class="icon icon-check"></span>
+                        <AppIcon v-if="currentColor === color.value" name="check" :size="16" />
                       </span></button>
                     </div>
                     <button type="button" class="markdown-color-reset" @click="applyColor(null)">기본색으로 되돌리기</button>
                   </div>
                 </div>
-                <button type="button" class="markdown-format-button" aria-label="인라인 코드" title="인라인 코드" @click="applyFormat('code')"><span class="icon icon-editor-code" aria-hidden="true"></span></button>
-                <button type="button" class="markdown-format-button" aria-label="인용문" title="인용문" @click="applyFormat('quote')"><span class="icon icon-editor-quote" aria-hidden="true"></span></button>
-                <button type="button" class="markdown-format-button" aria-label="글머리 목록" title="글머리 목록" @click="applyFormat('list')"><span class="icon icon-editor-list" aria-hidden="true"></span></button>
+                <button type="button" class="markdown-format-button" aria-label="인라인 코드" title="인라인 코드" @click="applyFormat('code')"><AppIcon name="editor-code" /></button>
+                <button type="button" class="markdown-format-button" aria-label="인용문" title="인용문" @click="applyFormat('quote')"><AppIcon name="editor-quote" /></button>
+                <button type="button" class="markdown-format-button" aria-label="글머리 목록" title="글머리 목록" @click="applyFormat('list')"><AppIcon name="editor-list" /></button>
                 <span id="body-help" class="markdown-format-help">{{ selection.end > selection.start ? '선택한 텍스트에 적용' : '텍스트를 선택하고 서식을 적용하세요.' }}</span>
               </div>
               <textarea
@@ -215,8 +203,8 @@
                 @blur="rememberSelection"
                 @keydown="editorShortcut"
               ></textarea>
-              <div class="markdown-editor-footer"><div class="markdown-history" role="group" aria-label="편집 기록" @pointerdown.prevent><button type="button" class="markdown-format-button" aria-label="실행 취소" title="실행 취소 (Ctrl/⌘ Z)" :disabled="!undoHistory.length" @click="undoEdit"><span class="icon icon-editor-undo" aria-hidden="true"></span></button>
-                <button type="button" class="markdown-format-button" aria-label="다시 실행" title="다시 실행 (Ctrl/⌘ Shift Z)" :disabled="!redoHistory.length" @click="redoEdit"><span class="icon icon-editor-redo" aria-hidden="true"></span></button></div></div>
+              <div class="markdown-editor-footer"><div class="markdown-history" role="group" aria-label="편집 기록" @pointerdown.prevent><button type="button" class="markdown-format-button" aria-label="실행 취소" title="실행 취소 (Ctrl/⌘ Z)" :disabled="!undoHistory.length" @click="undoEdit"><AppIcon name="editor-undo" /></button>
+                <button type="button" class="markdown-format-button" aria-label="다시 실행" title="다시 실행 (Ctrl/⌘ Shift Z)" :disabled="!redoHistory.length" @click="redoEdit"><AppIcon name="editor-redo" /></button></div></div>
             </div>
             <p class="markdown-editor-message" role="status">{{ editorMessage }}</p>
           </section>
@@ -292,10 +280,7 @@
         <aside class="markdown-guide">
           <p class="journal-eyebrow">사용 방법</p>
           <div class="markdown-file-card">
-            <span
-              class="icon icon-product-log"
-              aria-hidden="true"
-            ></span>
+            <AppIcon name="product-log" />
             <div>
               <strong>index.md</strong>
               <small>글 정보 + Markdown 본문</small>
@@ -313,6 +298,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon, type IconName } from '@/shared/ui/icon'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { categoryOptions, createMarkdown, importMarkdown, type CollectionFolder, type MarkdownForm } from '../lib/createMarkdown'
 import { parsePost, renderPost, textColors } from '@/shared/lib/markdown'
@@ -329,12 +315,12 @@ const selection = reactive({ start: 0, end: 0 })
 const undoHistory = ref<EditSnapshot[]>([])
 const redoHistory = ref<EditSnapshot[]>([])
 let beforeInput: EditSnapshot | null = null
-const formattingTools: { action: FormatAction; label?: string; title: string; icon?: string }[] = [
+const formattingTools: { action: FormatAction; label?: string; title: string; icon?: IconName }[] = [
   { action: 'h2', label: '제목', title: '제목 적용 (H2)' },
   { action: 'h3', label: '부제목', title: '부제목 적용 (H3)' },
-  { action: 'bold', icon: 'icon-editor-bold', title: '굵게 (Ctrl/⌘ B)' },
-  { action: 'italic', icon: 'icon-editor-italic', title: '기울임 (Ctrl/⌘ I)' },
-  { action: 'strike', icon: 'icon-editor-strike', title: '취소선' },
+  { action: 'bold', icon: 'editor-bold', title: '굵게 (Ctrl/⌘ B)' },
+  { action: 'italic', icon: 'editor-italic', title: '기울임 (Ctrl/⌘ I)' },
+  { action: 'strike', icon: 'editor-strike', title: '취소선' },
 ]
 function rememberSelection() {
   if (!bodyInput.value) return

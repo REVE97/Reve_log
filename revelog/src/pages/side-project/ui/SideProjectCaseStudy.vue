@@ -6,8 +6,7 @@
   >
     <header class="case-header">
       <p class="section-label">
-        SIDE PROJECT_
-        <span>{{ String(index + 1).padStart(2, '0') }}</span>
+        <span>{{ String(index + 1).padStart(2, '0') }}</span> Side Project
       </p>
       <h2
         :id="`${project.id}-title`"
@@ -37,10 +36,7 @@
           rel="noopener noreferrer"
         >
           {{ project.github.replace('https://', '') }}
-          <span
-            class="icon external-arrow"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="external-arrow" class="external-arrow" :size="14" />
         </a>
       </div>
     </header>
@@ -89,7 +85,7 @@
         class="case-section-title"
       >
         <span>01</span>
-        OVERVIEW_
+        Overview
       </h3>
       <div class="case-overview">
         <p
@@ -148,10 +144,7 @@
           rel="noopener noreferrer"
         >
           {{ project.demo.url.replace('https://', '') }}
-          <span
-            class="icon external-arrow"
-            aria-hidden="true"
-          ></span>
+          <AppIcon name="external-arrow" class="external-arrow" :size="14" />
         </a>
       </div>
     </section>
@@ -165,7 +158,7 @@
         class="case-section-title"
       >
         <span>02</span>
-        KEY FEATURES_
+        Key features
       </h3>
       <div class="case-features">
         <div
@@ -174,10 +167,7 @@
           class="case-feature"
         >
           <h4>
-            <span
-              :class="['icon', `icon-${feature.icon}`]"
-              aria-hidden="true"
-            ></span>
+            <AppIcon :name="feature.icon" />
             {{ feature.title }}
           </h4>
           <p>{{ feature.description }}</p>
@@ -194,7 +184,7 @@
         class="case-section-title"
       >
         <span>03</span>
-        IMPLEMENTATION_
+        Implementation
       </h3>
       <div class="case-implementation">
         <div
@@ -203,10 +193,7 @@
           class="case-implementation-row"
         >
           <h4>
-            <span
-              :class="['icon', `icon-${item.icon}`]"
-              aria-hidden="true"
-            ></span>
+            <AppIcon :name="item.icon" />
             {{ item.title }}
           </h4>
           <ul>
@@ -224,6 +211,7 @@
 </template>
 
 <script setup lang="ts">
+import { AppIcon } from '@/shared/ui/icon'
 import type { SideProject } from '@/entities/side-project'
 
 defineProps<{ project: SideProject; index: number }>()

@@ -29,11 +29,11 @@ export const experience: Experience[] = [
     name: 'KnowledgePoint',
     url: 'https://knowledgepoint.co.kr',
     team: 'Solution Development Team',
-    period: '2026.01 — Present',
+    period: '2026.01 – Present',
     projects: [
       {
         id: 'ota',
-        period: '2026.01 — 10',
+        period: '2026.01 – 10',
         title: 'OTA · SUMS / VSOC 차량 이벤트 관리 플랫폼',
         url: 'https://www.tata-daewoo.com/xenLink/xenLink_1',
         summary: '타타대우모빌리티 XENLINK 연동 차량 관리 플랫폼의 VSOC 프론트엔드 개발',
@@ -46,7 +46,7 @@ export const experience: Experience[] = [
       },
       {
         id: 'system-management',
-        period: '2026.01 - Present',
+        period: '2026.01 – Present',
         title: '실시간 교육 화상회의 서비스 기능 개선 및 운영',
         summary: '천재교과서 · 해법에듀 · 날리지톡의 WebRTC · WebSocket 기반 상용 서비스 유지보수',
         details: [
@@ -64,7 +64,7 @@ export const experience: Experience[] = [
       },
       {
         id: 'migration',
-        period: '2026.04 — 06',
+        period: '2026.04 – 06',
         title: '교육 화상 서비스 Vue 버전 업그레이드 및 Vite 전환',
         summary: '천재교과서 · 해법에듀 상용 교육 화상 서비스의 프론트엔드 마이그레이션',
         details: [
@@ -76,7 +76,7 @@ export const experience: Experience[] = [
       },
       {
         id: 'testing',
-        period: '2026.06 — 11',
+        period: '2026.06 – 11',
         title: 'Playwright 기반 E2E 테스트 및 정기 점검 자동화',
         url: 'https://reve-log.vercel.app/engineering/lib-playwright',
         summary: '상용 화상회의 서비스의 주요 사용자 시나리오 검증과 결과 알림 자동화',
@@ -90,7 +90,7 @@ export const experience: Experience[] = [
       },
       {
         id: 'service-info',
-        period: '2026.07 — Present',
+        period: '2026.07 – Present',
         title: '사내 서비스 운영 정보 통합 관리 페이지',
         summary: '천재교과서 · 해법에듀 · 날리지톡의 운영 정보와 시스템 점검 항목을 관리하는 사내 웹페이지 개발',
         details: [
@@ -110,7 +110,7 @@ export const education = [
     school: '서경대학교',
     major: '컴퓨터공학과',
     degree: '학사',
-    period: '2021.03 — 2026.02',
+    period: '2021.03 – 2026.02',
     status: '졸업',
   },
   {
@@ -118,7 +118,7 @@ export const education = [
     school: "KB IT's Your Life",
     major: '금융 IT 풀스택 개발자 과정',
     degree: '부트캠프',
-    period: '2025.03 — 2025.08',
+    period: '2025.03 – 2025.08',
     status: '수료',
   },
 ]
