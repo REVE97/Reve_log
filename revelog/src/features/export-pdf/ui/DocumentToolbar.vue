@@ -8,7 +8,7 @@
     <div class="toolbar-actions">
       <DefaultTooltip
         label="PDF 내보내기 도움말"
-        content="PDF를 다운로드합니다. 미리보기가 열리면 다운로드 또는 공유 메뉴에서 저장하세요."
+        content="미리보기에서 PDF의 페이지 구성을 확인할 수 있습니다. 다운로드한 파일이 브라우저에서 열리면 공유 메뉴에서 저장하세요."
       />
       <button
         type="button"
@@ -28,18 +28,12 @@
       </a>
     </div>
   </header>
-  <div
-    v-if="preview"
-    class="preview-notice"
-    role="status"
-  >
-    <strong>A4 · 세로</strong>
-    <span>문서 너비 미리보기입니다. 실제 페이지 나눔은 PDF에서 확인하세요.</span>
-  </div>
+  <PdfPreview v-if="preview" :url="pdfUrl" :title="title" />
 </template>
 
 <script setup lang="ts">
 import { DefaultTooltip } from '@/shared/ui/tooltip'
+import PdfPreview from './PdfPreview.vue'
 
 const preview = defineModel<boolean>({ required: true })
 const props = defineProps<{

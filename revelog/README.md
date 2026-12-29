@@ -65,7 +65,7 @@ npm run build          # 위 두 검사 후 Vite 프로덕션 빌드 및 PDF 생
 
 ## PDF 저장
 
-경력기술서와 Side Project의 **PDF 내보내기**는 PC와 모바일에서 모두 빌드할 때 생성한 PDF를 다운로드합니다. 모바일 브라우저가 PDF를 바로 열면 공유 메뉴에서 파일에 저장할 수 있습니다.
+경력기술서와 Side Project의 **미리보기**와 **PDF 다운로드**는 빌드할 때 생성한 같은 PDF 파일을 사용합니다. 미리보기를 열면 PDF.js가 각 페이지를 화면 너비에 맞춰 표시합니다. **웹 화면으로**를 누르면 원래 문서와 목차로 돌아갑니다.
 
 ### PDF 생성과 확인
 
@@ -76,9 +76,7 @@ npm run build          # 위 두 검사 후 Vite 프로덕션 빌드 및 PDF 생
 
 Linux x64 빌드에서는 `@sparticuz/chromium`을 사용합니다. 다른 환경에서는 Playwright가 처음 빌드할 때 Chromium Headless Shell을 내려받아 캐시합니다. Vercel에서는 `npm run build`로 생성한 `dist`를 배포합니다.
 
-PDF 다운로드는 `npm run build` 후 `npm run preview`로 확인합니다. `npm run dev`에서도 마지막 빌드의 `dist/pdf` 파일을 사용하므로 최초 확인 시와 문서 수정 후에는 다시 빌드하세요.
-
-**미리보기**는 A4 문서 너비를 참고하는 화면이며 실제 PDF 페이지 나눔을 재현하지 않습니다. 작은 화면에서는 읽기 편하도록 화면 너비에 맞춥니다. Labs의 이미지 PDF 만들기는 별도로 `pdf-lib`를 사용합니다.
+PDF 미리보기와 다운로드는 `npm run build` 후 `npm run preview`로 확인합니다. `npm run dev`에서도 마지막 빌드의 `dist/pdf` 파일을 사용하므로 최초 확인 시와 문서 수정 후에는 다시 빌드하세요. Labs의 이미지 PDF 만들기는 별도로 `pdf-lib`를 사용합니다.
 
 ## Side Project
 
